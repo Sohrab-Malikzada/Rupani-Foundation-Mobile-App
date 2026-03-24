@@ -1,22 +1,40 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Rupani Foundation LMS API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: content
+    description: Foundation content
+  - name: courses
+    description: LMS courses
+  - name: curriculum
+    description: Course curriculum
+  - name: reviews
+    description: Course reviews
+  - name: faq
+    description: Course FAQs
+  - name: certificates
+    description: Certificate verification
+  - name: news
+    description: News and media
+  - name: contact
+    description: Contact form
+  - name: donations
+    description: Donations
+  - name: admin
+    description: Admin operations
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +42,550 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /content/programs:
+    get:
+      operationId: getPrograms
+      tags: [content]
+      summary: Get all programs
+      responses:
+        "200":
+          description: List of programs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Program"
+
+  /content/stats:
+    get:
+      operationId: getStats
+      tags: [content]
+      summary: Get foundation stats
+      responses:
+        "200":
+          description: Foundation statistics
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Stat"
+
+  /content/team:
+    get:
+      operationId: getTeam
+      tags: [content]
+      summary: Get team members
+      responses:
+        "200":
+          description: Team members
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TeamMember"
+
+  /content/partners:
+    get:
+      operationId: getPartners
+      tags: [content]
+      summary: Get partners
+      responses:
+        "200":
+          description: Partners list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Partner"
+
+  /content/locations:
+    get:
+      operationId: getLocations
+      tags: [content]
+      summary: Get work locations
+      responses:
+        "200":
+          description: Locations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Location"
+
+  /news:
+    get:
+      operationId: getNews
+      tags: [news]
+      summary: Get news items
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [press_release, newsletter, video, report]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        "200":
+          description: News items
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/NewsItem"
+                  total:
+                    type: integer
+                required: [items, total]
+
+  /news/{id}:
+    get:
+      operationId: getNewsItem
+      tags: [news]
+      summary: Get a news item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: News item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsItem"
+
+  /courses:
+    get:
+      operationId: getCourses
+      tags: [courses]
+      summary: Get all courses
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Courses list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Course"
+    post:
+      operationId: createCourse
+      tags: [courses]
+      summary: Create a course (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCourseInput"
+      responses:
+        "201":
+          description: Created course
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Course"
+
+  /courses/{id}:
+    get:
+      operationId: getCourse
+      tags: [courses]
+      summary: Get a course by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Course details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseDetail"
+    put:
+      operationId: updateCourse
+      tags: [courses]
+      summary: Update a course (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCourseInput"
+      responses:
+        "200":
+          description: Updated course
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Course"
+    delete:
+      operationId: deleteCourse
+      tags: [courses]
+      summary: Delete a course (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /courses/{id}/curriculum:
+    get:
+      operationId: getCourseCurriculum
+      tags: [curriculum]
+      summary: Get course curriculum
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Curriculum modules
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Module"
+    post:
+      operationId: createModule
+      tags: [curriculum]
+      summary: Create a module (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateModuleInput"
+      responses:
+        "201":
+          description: Created module
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Module"
+
+  /courses/{courseId}/curriculum/{moduleId}/lessons:
+    post:
+      operationId: createLesson
+      tags: [curriculum]
+      summary: Create a lesson (admin)
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: moduleId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLessonInput"
+      responses:
+        "201":
+          description: Created lesson
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lesson"
+
+  /courses/{id}/reviews:
+    get:
+      operationId: getCourseReviews
+      tags: [reviews]
+      summary: Get approved course reviews
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Reviews list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Review"
+    post:
+      operationId: submitReview
+      tags: [reviews]
+      summary: Submit a review
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateReviewInput"
+      responses:
+        "201":
+          description: Review submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Review"
+
+  /courses/{id}/faq:
+    get:
+      operationId: getCourseFAQ
+      tags: [faq]
+      summary: Get course FAQ
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: FAQ list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FAQItem"
+    post:
+      operationId: createFAQ
+      tags: [faq]
+      summary: Create FAQ item (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateFAQInput"
+      responses:
+        "201":
+          description: FAQ item created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FAQItem"
+
+  /certificates/verify:
+    post:
+      operationId: verifyCertificate
+      tags: [certificates]
+      summary: Verify a certificate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                certificateId:
+                  type: string
+              required: [certificateId]
+      responses:
+        "200":
+          description: Certificate result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CertificateVerification"
+
+  /certificates:
+    post:
+      operationId: createCertificate
+      tags: [certificates]
+      summary: Create a certificate (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCertificateInput"
+      responses:
+        "201":
+          description: Certificate created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Certificate"
+    get:
+      operationId: getAllCertificates
+      tags: [certificates]
+      summary: Get all certificates (admin)
+      responses:
+        "200":
+          description: Certificates list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Certificate"
+
+  /contact:
+    post:
+      operationId: submitContact
+      tags: [contact]
+      summary: Submit contact form
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactInput"
+      responses:
+        "201":
+          description: Contact submitted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                required: [success, message]
+
+  /donations:
+    post:
+      operationId: submitDonation
+      tags: [donations]
+      summary: Submit a donation record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DonationInput"
+      responses:
+        "201":
+          description: Donation recorded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  donationId:
+                    type: integer
+                required: [success, donationId]
+
+  /admin/reviews:
+    get:
+      operationId: getAllReviews
+      tags: [admin]
+      summary: Get all reviews (admin)
+      responses:
+        "200":
+          description: All reviews
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Review"
+
+  /admin/reviews/{id}/approve:
+    post:
+      operationId: approveReview
+      tags: [admin]
+      summary: Approve a review (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Approved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Review"
+
+  /admin/news:
+    post:
+      operationId: createNewsItem
+      tags: [admin]
+      summary: Create news item (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateNewsInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsItem"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +593,449 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    Program:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        icon:
+          type: string
+        color:
+          type: string
+        imageUrl:
+          type: string
+          nullable: true
+      required: [id, title, description, icon, color]
+
+    Stat:
+      type: object
+      properties:
+        id:
+          type: integer
+        value:
+          type: string
+        label:
+          type: string
+        description:
+          type: string
+      required: [id, value, label, description]
+
+    TeamMember:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        title:
+          type: string
+        department:
+          type: string
+        bio:
+          type: string
+          nullable: true
+        imageUrl:
+          type: string
+          nullable: true
+      required: [id, name, title, department]
+
+    Partner:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        logoUrl:
+          type: string
+          nullable: true
+        type:
+          type: string
+      required: [id, name, type]
+
+    Location:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        country:
+          type: string
+        type:
+          type: string
+          enum: [primary, secondary, international]
+        description:
+          type: string
+          nullable: true
+        address:
+          type: string
+          nullable: true
+        phone:
+          type: string
+          nullable: true
+        email:
+          type: string
+          nullable: true
+      required: [id, name, country, type]
+
+    NewsItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        summary:
+          type: string
+        content:
+          type: string
+          nullable: true
+        type:
+          type: string
+          enum: [press_release, newsletter, video, report]
+        imageUrl:
+          type: string
+          nullable: true
+        videoUrl:
+          type: string
+          nullable: true
+        publishedAt:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+      required: [id, title, summary, type, publishedAt, tags]
+
+    CreateNewsInput:
+      type: object
+      properties:
+        title:
+          type: string
+        summary:
+          type: string
+        content:
+          type: string
+          nullable: true
+        type:
+          type: string
+          enum: [press_release, newsletter, video, report]
+        imageUrl:
+          type: string
+          nullable: true
+        videoUrl:
+          type: string
+          nullable: true
+        tags:
+          type: array
+          items:
+            type: string
+      required: [title, summary, type, tags]
+
+    Course:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        imageUrl:
+          type: string
+          nullable: true
+        price:
+          type: number
+        currency:
+          type: string
+        category:
+          type: string
+        level:
+          type: string
+        duration:
+          type: string
+          nullable: true
+        enrolledCount:
+          type: integer
+        rating:
+          type: number
+        brochureUrl:
+          type: string
+          nullable: true
+        roadmapUrl:
+          type: string
+          nullable: true
+        isPublished:
+          type: boolean
+        createdAt:
+          type: string
+      required: [id, title, description, price, currency, category, level, enrolledCount, rating, isPublished, createdAt]
+
+    CourseDetail:
+      allOf:
+        - $ref: "#/components/schemas/Course"
+        - type: object
+          properties:
+            curriculum:
+              type: array
+              items:
+                $ref: "#/components/schemas/Module"
+            reviews:
+              type: array
+              items:
+                $ref: "#/components/schemas/Review"
+            faq:
+              type: array
+              items:
+                $ref: "#/components/schemas/FAQItem"
+          required: [curriculum, reviews, faq]
+
+    CreateCourseInput:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        imageUrl:
+          type: string
+          nullable: true
+        price:
+          type: number
+        currency:
+          type: string
+        category:
+          type: string
+        level:
+          type: string
+        duration:
+          type: string
+          nullable: true
+        brochureUrl:
+          type: string
+          nullable: true
+        roadmapUrl:
+          type: string
+          nullable: true
+        isPublished:
+          type: boolean
+      required: [title, description, price, currency, category, level, isPublished]
+
+    Module:
+      type: object
+      properties:
+        id:
+          type: integer
+        courseId:
+          type: integer
+        title:
+          type: string
+        orderIndex:
+          type: integer
+        lessons:
+          type: array
+          items:
+            $ref: "#/components/schemas/Lesson"
+      required: [id, courseId, title, orderIndex, lessons]
+
+    CreateModuleInput:
+      type: object
+      properties:
+        title:
+          type: string
+        orderIndex:
+          type: integer
+      required: [title, orderIndex]
+
+    Lesson:
+      type: object
+      properties:
+        id:
+          type: integer
+        moduleId:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+          nullable: true
+        videoUrl:
+          type: string
+          nullable: true
+        documentUrl:
+          type: string
+          nullable: true
+        downloadUrl:
+          type: string
+          nullable: true
+        duration:
+          type: string
+          nullable: true
+        orderIndex:
+          type: integer
+        isLocked:
+          type: boolean
+      required: [id, moduleId, title, orderIndex, isLocked]
+
+    CreateLessonInput:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+          nullable: true
+        videoUrl:
+          type: string
+          nullable: true
+        documentUrl:
+          type: string
+          nullable: true
+        downloadUrl:
+          type: string
+          nullable: true
+        duration:
+          type: string
+          nullable: true
+        orderIndex:
+          type: integer
+        isLocked:
+          type: boolean
+      required: [title, orderIndex, isLocked]
+
+    Review:
+      type: object
+      properties:
+        id:
+          type: integer
+        courseId:
+          type: integer
+        studentName:
+          type: string
+        rating:
+          type: integer
+        comment:
+          type: string
+        isApproved:
+          type: boolean
+        createdAt:
+          type: string
+      required: [id, courseId, studentName, rating, comment, isApproved, createdAt]
+
+    CreateReviewInput:
+      type: object
+      properties:
+        studentName:
+          type: string
+        rating:
+          type: integer
+        comment:
+          type: string
+      required: [studentName, rating, comment]
+
+    FAQItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        courseId:
+          type: integer
+        question:
+          type: string
+        answer:
+          type: string
+        orderIndex:
+          type: integer
+      required: [id, courseId, question, answer, orderIndex]
+
+    CreateFAQInput:
+      type: object
+      properties:
+        question:
+          type: string
+        answer:
+          type: string
+        orderIndex:
+          type: integer
+      required: [question, answer, orderIndex]
+
+    Certificate:
+      type: object
+      properties:
+        id:
+          type: integer
+        certificateId:
+          type: string
+        studentName:
+          type: string
+        courseName:
+          type: string
+        completionDate:
+          type: string
+        isVerified:
+          type: boolean
+        createdAt:
+          type: string
+      required: [id, certificateId, studentName, courseName, completionDate, isVerified, createdAt]
+
+    CreateCertificateInput:
+      type: object
+      properties:
+        studentName:
+          type: string
+        courseName:
+          type: string
+        completionDate:
+          type: string
+        isVerified:
+          type: boolean
+      required: [studentName, courseName, completionDate, isVerified]
+
+    CertificateVerification:
+      type: object
+      properties:
+        found:
+          type: boolean
+        certificate:
+          $ref: "#/components/schemas/Certificate"
+          nullable: true
+      required: [found]
+
+    ContactInput:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        subject:
+          type: string
+        message:
+          type: string
+      required: [name, email, subject, message]
+
+    DonationInput:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        amount:
+          type: number
+        currency:
+          type: string
+        program:
+          type: string
+          nullable: true
+        message:
+          type: string
+          nullable: true
+      required: [name, email, amount, currency]

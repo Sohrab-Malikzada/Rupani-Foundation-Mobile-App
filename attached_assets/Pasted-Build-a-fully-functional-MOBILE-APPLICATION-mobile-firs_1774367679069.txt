@@ -1,0 +1,427 @@
+Build a fully functional MOBILE APPLICATION (mobile-first progressive web app) that is an exact structural and content-based transformation of the Rupani Foundation website (https://rupanifoundation.org/), while also extending it into a complete Learning Management System (LMS).
+IMPORTANT CORE REQUIREMENTS:
+The app must replicate the structure, content, and sections of the original website.
+All data must be dynamically fetched or replicated from the Rupani Foundation website.
+No static hardcoded content.
+The app must feel like a modern mobile app (not just a website).
+Use API-based or scraping-based dynamic data fetching.
+Also use Rupani Fuondation Logo. 
+
+DATA SOURCE REQUIREMENT
+Use the website https://rupanifoundation.org/ as the PRIMARY DATA SOURCE.
+Implement:
+A backend system that fetches and converts website content into structured JSON.
+Use scraping or API layer to extract:
+About content
+Programs
+News
+Contact info
+Reports and media
+Store structured data in database for fast access.
+
+APP STRUCTURE (MUST MATCH WEBSITE)
+HOME SCREEN
+Hero section with:
+“Carving Pathways For Better Future”
+Display key mission content
+Show main categories:
+Early Childhood Development
+Education
+Economic Inclusion
+Brain Well-Being
+Natural Resource Management
+Humanitarian Assistance
+(These categories must be dynamically loaded from the website) (Rupani Foundation)
+
+ABOUT SECTION
+About Us (dynamic content)
+Vision, Mission, Values
+Founder & Chairman
+Board of Directors
+Management Team
+Partners
+(Use real content from the website dynamically) (Rupani Foundation)
+
+PROGRAMS (WHAT WE DO)
+Each program must have:
+Title
+Description
+Images
+Detailed page
+Programs include:
+Early Childhood Development
+Education
+Economic Inclusion
+Mental Health
+Natural Resource Management
+Humanitarian Assistance (Rupani Foundation)
+
+WHERE WE WORK
+Show geographic areas:
+Gilgit-Baltistan
+Sindh
+Punjab
+International presence (Afghanistan, Tajikistan, USA) (Rupani Foundation)
+Optional: Map integration
+
+NEWS & MEDIA
+Dynamic sections:
+Press Releases
+Newsletters
+Photo Gallery
+Documentary Videos
+Reports & Data
+
+CONTACT
+Contact form (name, email, subject, message)
+Display:
+Email
+Phone
+Office locations (Rupani Foundation)
+
+DONATION SYSTEM
+Add donation page
+Payment integration (mock or real)
+
+LMS SYSTEM (ADVANCED ADDITION)
+COURSE SYSTEM
+Each course must include:
+Title
+Description
+Image
+Price
+Dynamic sections:
+Curriculum
+Reviews
+FAQ
+Brochure (PDF)
+Roadmap (PDF)
+
+CURRICULUM SYSTEM
+Structure:
+Module → Lessons
+Each lesson:
+Video (embed or upload)
+Documentation
+Downloadable files
+
+VIDEO & DOCUMENT ACCESS CONTROL
+Only purchased users can access course content
+Lock content for non-purchased users
+
+REVIEW SYSTEM
+Rating (1–5)
+Comment
+Student name
+Admin approval required
+
+FAQ SYSTEM
+Question
+Answer
+Expand/collapse UI
+
+BROCHURE & ROADMAP SYSTEM
+Upload PDF
+Replace
+Delete
+Display download button
+
+CERTIFICATE VERIFICATION SYSTEM
+Create public verification page:
+Flow:
+Enter Certificate ID
+Search database
+Show:
+Student Name
+Course Name
+Completion Date
+Status
+If verified:
+Display VERIFIED BADGE
+
+ADMIN PANEL
+Admin must be able to manage:
+Website content (synced from scraped data)
+Courses
+Curriculum
+FAQ
+Reviews
+Files (PDFs)
+Videos
+Certificates
+Full CRUD functionality required.
+
+UI/UX (MOBILE APP STYLE)
+Design must feel like a real mobile app (not desktop website)
+Bottom navigation bar
+Smooth transitions
+Card-based layout
+Rounded corners
+Soft shadows
+Modern buttons with hover/press animation
+Green as primary color
+
+FINAL REQUIREMENT
+This must NOT be a static website clone.
+It must be:
+A real mobile app experience
+Fully dynamic
+Connected to live or synced data from the Rupani Foundation website
+Extended into a complete LMS platform
+Production-ready architecture
+
+Required Functional Systems and UI Improvements
+The platform must function as a complete Learning Management System (LMS).
+The following systems are currently missing and must be implemented.
+
+Course Content Sections (Dynamic)
+Each course must include the following sections:
+• Curriculum
+• Reviews
+• FAQ
+• Brochure
+• Roadmap
+These must be dynamic and connected to the database.
+Admin must be able to:
+Add
+Edit
+Delete
+These sections from the Admin Panel.
+
+Brochure and Roadmap Upload System
+Admin must be able to upload files for each course.
+Supported format:
+PDF
+Files include:
+• Course Brochure
+• Course Roadmap
+Admin Panel Requirements:
+Upload Brochure
+Upload Roadmap
+Delete File
+Replace File
+Files must be stored in the database and accessible from the course page.
+
+Curriculum System
+Each course must have structured curriculum.
+Example structure:
+Module 1
+Lesson 1
+Lesson 2
+Module 2
+Lesson 1
+Lesson 2
+Admin must be able to add curriculum from Admin Panel.
+
+Review System
+Students must be able to submit reviews after completing a course.
+Review structure:
+Rating (1–5 stars)
+Comment
+Student name
+Admin must also be able to manage reviews.
+
+FAQ System
+Each course must have FAQ section.
+Admin must be able to add:
+Question
+Answer
+from the Admin Panel.
+
+Certificate Public Verification Page
+A public certificate verification page must exist.
+Purpose:
+Human Resource departments must be able to verify certificates.
+Verification Flow:
+Step 1
+User enters Certificate ID
+Step 2
+System searches database
+Step 3
+If certificate exists → show result
+Result must show:
+Student Name
+Course Name
+Completion Date
+Certificate Status
+If certificate is verified by admin → show
+VERIFIED BADGE
+
+Video & Documentation Learning System
+After payment is completed, students must be able to access course content.
+Course content types:
+Video Lessons
+Documentation
+Downloadable files
+Access rules:
+Only students who purchased the course can access content.
+
+UI / UX Redesign
+The entire website UI must be redesigned to look modern.
+Design direction:
+Style similar to Coursera
+Primary color:
+Green (based on Top in Town logo)
+Use:
+White background
+Modern spacing
+Card layout
+Soft shadows
+Buttons must have:
+Normal shadow
+Hover shadow animation
+Forms must also use modern UI.
+
+Card and Button Design
+All cards must include:
+Border radius
+Soft shadow
+Hover elevation effect
+Buttons must include:
+Modern hover animation
+Shadow effect
+Smooth transitions
+
+Course Media Support
+The platform must support:
+Video upload or embed
+PDF documentation
+Downloadable files
+Admin must be able to manage these from Admin Panel.
+
+Admin Panel Content Control
+Admin must be able to manage:
+Courses
+Curriculum
+FAQ
+Reviews
+Brochure
+Roadmap
+Videos
+Documentation
+Everything must be stored in the database.
+
+Final Requirement
+The website must function as a complete educational platform, not a static website.
+All sections must be dynamic and fully functional.
+
+Rupani Foundation  Build Application :
+
+Header:
+Contact, Email, Social Media icans
+Navbar : 
+Home ;
+About us, Vision and Mission and values, Founder and Chairman, Board of Directors, Management Teams, Our Partners
+ Who We Are:
+Early Childhood Development, Education, Economic inclusion, Brain Well-Being, Natural Recourse Management, Humanitarian Assistant, 
+What We Do:
+
+ Where We Work:
+ News & Information:
+Press Releases,
+Newsletters,
+Photo Gallery,
+Documentary Videos,
+Reports and Data,
+Careers
+ Contact:
+Donate:
+Search:
+Footer :
+
+
+-------------------------------------
+
++92-5811-459709
+info@rupanifoundation.org
+Home
+Who We Are
+
+
+
+
+
+
+What We Do
+
+
+
+
+
+
+Where We Work
+News & Information
+
+
+
+
+
+
+Contact
+Donate
+Carving Pathways For Better Future
+Carving Pathways For Better Future
+Carving Pathways For Better Future
+Carving Pathways For Better Future
+Rupani Foundation Pakistan is implementing innovative, community-driven development solutions to respond to development challenges for over 16 years, reaching out to vulnerable populations in Pakistan, irrespective of their race, religion, ethnicity, or gender. The goal of the Foundation is to consolidate the needed human, financial and technical resources to help the poorest and most marginalized in target geographies, especially women and girls, such that they achieve a level of self-reliance and positive change in their wellbeing... Read More
+What We Do
+EARLY CHILDHOOD DEVELOPMENT
+EDUCATION
+ECONOMIC INCLUSION
+MENTAL HEALTH
+NATURAL RESOURCE MANAGEMENT
+HUMANITARIAN ASSISTANCE
+What's New
+Subscribe
+KEEP
+UPDATED
+Enter your email to subscribe to Rupani Bulletin
+Subscribe
+Rupani Foundation’s mission is to create long lasting solutions to poverty by enhancing skills through value addition in local resources and promote holistic development of children by providing educational and ECD services.
+Follow Us
+
+
+
+
+
+Core Office
+Address
+Naveed Shaheed Road, Zulfiqarabad, Gilgit, Gilgit-Baltistan, Pakistan
+Phone
++92-5811 459709
+Email
+info@rupanifoundation.org
+Sindh Office
+Address
+8th Floor, Right Wing, NICL - National Insurance Company Limited Building, Main Korangi Rd, Cantonment Karachi, Sindh, Pakistan
+Phone
++92-21 36450207-8
+Islamabad Office
+Address
+Office 3-6 first floor, Time Square Plaza G8 Markaz, 45000, Islamabad
+Phone
++92-51 8730495
+Home
+
+
+Founded in 2007, Rupani Foundation is registered as a not-for-profit organization under the section 42 of the Companies Ordinance, 1984 in Pakistan.
+The Foundation was the organization that preceded the Rupani Initiatives (RI). These initiatives are unique in scope and adapts an approach that combines and leverages the social and economic development to address the complex underlying aspects of development with the objectives of bringing a positive change in the lives of peoples in target geographies.
+Rupani Foundation responds more deliberately to specific population segments e.g., girls and women, youth, minorities, and the elderly.
+Thematic Areas
+The core interventions of the Foundation revolve around early childhood development, education, economic inclusion, brain well-being, natural resources management, humanitarian assistance with cross-cutting themes of gender, environment, civil society, and local governance.
+Since its inception, the Foundation has been implementing innovative programs to enhance skills and introduce value addition in local resources in partnership with local, national, and international agencies, and also promoting the holistic development of children (conception-8 years) by providing essential Early Childhood Development (ECD) and educational programs.
+15,000
+RF trained over 15,000 local youth in employable skills.
+250
+RF established 250 ECD Centers across Pakistan.
+50,000
+RF ECD programs benefited over 50,000 children, parents/caregivers.
+20,000
+RF trains over 20,000 youth & students in future skills.
+4,000
+RF trained more than 4,000 Teachers and ECD Educators
+Geographic Areas of Focus
+Rupani Foundation Pakistan is working from the deserts of Sindh to the mountians of Gilgit-Baltistan. Most of the activities are concentrated in Gilgit-Baltistan, Sindh and Punjab. The Foundation has increasingly expanded programs to include other remote and resource-poor areas of Pakistan.
+Our Core Office is based in Gilgit with two main offices in Islamabad and Karachi.
+The sister organisations of the Foundation also operate across Pakistan and other parts of the world by focusing on different innovative programe in different thematic areas.
+
